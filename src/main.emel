@@ -1,0 +1,34 @@
+import Embedded.Board.{BoardGpio}
+import Embedded.Gpio
+import Embedded.Board.{BoardClock}
+import Std.Clock
+
+# Raspberry Pi Pico: turn on the onboard LED (logical pin 25).
+pub fn main() -> Int  {
+  redPin = 17
+  greenPin = 16
+  bluePin = 25
+  with BoardGpio, BoardClock {
+    gpio <- Gpio.Gpio
+    clock <- Clock.Clock
+    gpio.configure(Gpio.GpioPin(redPin), Gpio.OutputPushPull(initial: Gpio.High))
+    gpio.configure(Gpio.GpioPin(greenPin), Gpio.OutputPushPull(initial: Gpio.High))
+    gpio.configure(Gpio.GpioPin(bluePin), Gpio.OutputPushPull(initial: Gpio.High))
+    loop blink() {      
+      gpio.write(Gpio.GpioPin(redPin), Gpio.High)
+      clock.sleep(1000)
+      gpio.write(Gpio.GpioPin(greenPin), Gpio.High)
+      clock.sleep(1000)
+      gpio.write(Gpio.GpioPin(bluePin), Gpio.High)
+      clock.sleep(1000)
+      gpio.write(Gpio.GpioPin(redPin), Gpio.Low)
+      clock.sleep(1000)
+      gpio.write(Gpio.GpioPin(greenPin), Gpio.Low)
+      clock.sleep(1000)
+      gpio.write(Gpio.GpioPin(bluePin), Gpio.Low)
+      clock.sleep(1000)
+      blink()
+    }
+  } escape { Gpio.GpioError(_) -> 1 }
+  
+}

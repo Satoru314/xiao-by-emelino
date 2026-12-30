@@ -1,0 +1,7 @@
+[project]
+name = "xiao-by-emelino"
+board = "raspberry-pi-pico"
+entry = "src/main.emel"
+
+[resources]
+heap_bytes = 1024
