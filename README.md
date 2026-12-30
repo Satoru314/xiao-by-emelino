@@ -1,3 +1,5 @@
+emelinoでタイマー使ってLEDチカチカした
+
 # xiao-by-emelino
 
 Emelino application for Raspberry Pi Pico (`raspberry-pi-pico`).
